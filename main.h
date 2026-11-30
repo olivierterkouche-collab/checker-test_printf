@@ -47,6 +47,6 @@ void _rev_string(char *s);
 
 int itoa_len(int num);
 
-int flag_checks(char *format);
+int flag_checks(const char *format);
 
 #endif

@@ -123,11 +123,16 @@ int flag_checks(const char *format)
 			for (j = 0; flags[j] != '\0'; j++)
 			{
 				if (format[i + 1] == flags[j])
+				{
+					if (flags[j] == '%')
+						i++;
 					break;
+				}
 				else if (format[i + 1] != flags[j] && flags[j + 1] == '\0')
 					return (1);
 			}
 		}
+		i++;
 	}
 	return (0);
 }

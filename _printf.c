@@ -19,9 +19,7 @@ int _printf(const char *format, ...)
 
 	if (format == NULL)
 	{
-		write(1, "\n", 1);
-		printsum++;
-		return (printsum);
+        return(1);
 	}
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)

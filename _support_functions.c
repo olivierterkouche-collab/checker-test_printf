@@ -110,9 +110,9 @@ int itoa_len(int num)
  * Return: Returns 1 if an invalid flag is found
  * 0 if all flags are valid
  */
-int flag_checks(char *format)
+int flag_checks(const char *format)
 {
-	char *flags = "cs%di"
+	char *flags = "cs%di";
 	int i = 0;
 	int j;
 

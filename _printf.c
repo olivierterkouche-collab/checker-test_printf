@@ -30,8 +30,13 @@ int _printf(const char *format, ...)
 		{
 			flag.flag = format[i + 1];
 			flag.handler = dispatcher(flag.flag);
-			printsum = flag.handler(args, printsum);
-			i++;
+            if (flag.handler != NULL)
+            {
+				printsum = flag.handler(args, printsum);
+				i++;
+            }
+			else
+				return (-1);
 		}
 		else
 		{

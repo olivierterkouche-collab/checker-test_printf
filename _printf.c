@@ -16,11 +16,13 @@ int _printf(const char *format, ...)
 	dispatcher_t flag;
 	int printsum = 0;
 	int i;
+    int fcheck;
 
+    fcheck = flag_checks(format);
+    if (fcheck == 1)
+        return (-1);
 	if (format == NULL)
-	{
-        return(-1);
-	}
+        return (-1);
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{
@@ -28,17 +30,8 @@ int _printf(const char *format, ...)
 		{
 			flag.flag = format[i + 1];
 			flag.handler = dispatcher(flag.flag);
-			if (flag.handler != NULL)
-			{
-				printsum = flag.handler(args, printsum);
-				i++;
-			}
-			else
-			{
-				write(1, "*** Unknown flag ***", 20);
-				printsum += 20;
-				i++;
-			}
+			printsum = flag.handler(args, printsum);
+			i++;
 		}
 		else
 		{

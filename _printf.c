@@ -48,8 +48,6 @@ int _printf(const char *format, ...)
 			printsum++;
 		}
 	}
-	write(1, "\n", 1);
-	printsum++;
 	va_end(args);
 	return (printsum);
 }

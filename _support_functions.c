@@ -117,7 +117,14 @@ int null_flag(const char *format)
 	{
 		if (format[i] == '%' && format[i + 1] == '\0')
 		{
-			return (1);
+			if (i > 0 && format[i - 1] != '%')
+			{
+				return (1);
+			}
+			else if (i == 0)
+			{
+				return (1);
+			}
 		}
 	}
 	return (0);

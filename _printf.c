@@ -16,9 +16,13 @@ int _printf(const char *format, ...)
 	dispatcher_t flag;
 	int printsum = 0;
 	int i;
+	int nullflag;
 
 	if (format == NULL)
         return (-1);
+	nullflag = null_flag(format);
+	if (nullflag == 1)
+		return (-1);
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{

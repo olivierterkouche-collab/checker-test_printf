@@ -102,3 +102,23 @@ int itoa_len(int num)
 		len = 1;
 	return (len);
 }
+
+/**
+ * null_flag - searchs for a null flag error in the parametters
+ * @format: the string we search in
+ *
+ * Return: Returns 0 if no null flags are found 1 otherwise
+ */
+int null_flag(const char *format)
+{
+	int i;
+
+	for (i = 0; format[i] != '\0'; i++)
+	{
+		if (format[i] == '%' && format[i + 1] == '\0')
+		{
+			return (1);
+		}
+	}
+	return (0);
+}

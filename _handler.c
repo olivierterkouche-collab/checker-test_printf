@@ -46,7 +46,7 @@ int case_str(va_list args, int sum)
  *
  * Return: Returns the sum of printed characters after the call
  */
-int case_per(va_list args, int sum)
+int case_per(va_list args __attribute__((unused)), int sum)
 {
 	write(1, "%", 1);
 	sum++;

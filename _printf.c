@@ -18,10 +18,10 @@ int _printf(const char *format, ...)
 	int i;
     int fcheck;
 
+	if (format == NULL)
+        return (-1);
     fcheck = flag_checks(format);
     if (fcheck == 1)
-        return (-1);
-	if (format == NULL)
         return (-1);
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)

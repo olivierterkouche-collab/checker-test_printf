@@ -102,37 +102,3 @@ int itoa_len(int num)
 		len = 1;
 	return (len);
 }
-
-/**
- * flag_checks - Checks if all flags are valid cases for our printf
- * @format: String parametter we need to check
- *
- * Return: Returns 1 if an invalid flag is found
- * 0 if all flags are valid
- */
-int flag_checks(const char *format)
-{
-	char *flags = "cs%di";
-	int i = 0;
-	int j;
-
-	while (format[i] != '\0')
-	{
-		if (format[i] == '%')
-		{
-			for (j = 0; flags[j] != '\0'; j++)
-			{
-				if (format[i + 1] == flags[j])
-				{
-					if (flags[j] == '%')
-						i++;
-					break;
-				}
-				else if (format[i + 1] != flags[j] && flags[j + 1] == '\0')
-					return (1);
-			}
-		}
-		i++;
-	}
-	return (0);
-}

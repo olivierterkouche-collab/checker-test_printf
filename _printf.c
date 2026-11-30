@@ -16,12 +16,8 @@ int _printf(const char *format, ...)
 	dispatcher_t flag;
 	int printsum = 0;
 	int i;
-    int fcheck;
 
 	if (format == NULL)
-        return (-1);
-    fcheck = flag_checks(format);
-    if (fcheck == 1)
         return (-1);
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
@@ -36,7 +32,10 @@ int _printf(const char *format, ...)
 				i++;
             }
 			else
-				return (-1);
+			{
+				write(1, &format[i], 1);
+				printsum++;
+			}
 		}
 		else
 		{
